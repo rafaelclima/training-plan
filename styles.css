@@ -95,10 +95,17 @@ table.simple th { background: #f0f0f0; }
 
 /* Impressão: só o quadro, estilo quadro branco */
 @media print {
-  @page { size: A4 landscape; margin: 10mm; }
+  @page { size: A4 landscape; margin: 8mm; }
   body { background: #fff; }
+  .wrap { max-width: none; padding: 0; }
   .site-header, .toc, #detalhes, #ritmos, #regras, #revisao, .footer, .header-actions { display: none !important; }
-  #quadro { border: 2px solid #000; margin: 0; }
-  table.board { min-width: 0; }
-  .check input { border: 2px solid #000; }
+  #quadro { border: 1px solid #000; margin: 0; padding: 8px; border-radius: 0; }
+  #quadro h2 { font-size: 16px; margin: 0 0 4px; }
+  .table-scroll { overflow: visible; }
+  table.board { min-width: 0; width: 100%; table-layout: fixed; }
+  table.board th, table.board td { padding: 5px 4px; font-size: 11px; line-height: 1.3; word-wrap: break-word; overflow-wrap: anywhere; }
+  table.board thead th { font-size: 12px; }
+  .check { font-size: 11px; margin-top: 4px; }
+  .check input { width: 14px; height: 14px; border: 2px solid #000; }
+  .hint, .legend { font-size: 11px; margin: 4px 0; }
 }
