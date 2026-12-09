@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meu Plano Semanal - 4x Musculação + 4x Corrida</title>
+<meta name="description" content="Planejamento semanal: 4x musculação + 4x corrida. Manhã rua, noite academia.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <p class="kicker">Training Plan • Corrida + Musculação</p>
+    <h1>Minha semana: 4 + 4</h1>
+    <p class="subtitle">Rua só para fácil e longão. Intervalado sempre na esteira. OFF sexta e domingo.</p>
+    <div class="chips">
+      <span class="chip">38 anos • 174cm • 97kg</span>
+      <span class="chip">5km ~30min (pace ~6:00)</span>
+      <span class="chip">Sem dor atual</span>
+      <span class="chip">Manhã = rua • Noite = academia 1h</span>
+    </div>
+    <div class="progress-row">
+      <div class="progress-meta">
+        <strong id="progressText">0/8 concluídos</strong>
+        <span>Meta: 4 musculação + 4 corrida</span>
+      </div>
+      <div class="progress-bar"><div id="progressFill"></div></div>
+      <div class="header-actions">
+        <label class="week-label">Semana: <input id="weekInput" type="text" placeholder="__/__ a __/__"></label>
+        <button id="printBtn" type="button">Imprimir quadro</button>
+        <button id="resetBtn" type="button" class="ghost">Zerar semana</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="toc">
+    <a href="#quadro">Quadro</a>
+    <a href="#detalhes">Detalhe por dia</a>
+    <a href="#ritmos">Ritmos</a>
+    <a href="#regras">Regras e sinais</a>
+    <a href="#revisao">Revisão 8 semanas</a>
+  </nav>
+
+  <section id="quadro" class="card print-only">
+    <h2>Quadro da semana — marque com X</h2>
+    <p class="hint">Estilo horário escolar. Marque no site ou imprima e cole no quadro branco. Verde = feito.</p>
+    <div class="table-scroll">
+    <table class="board">
+      <thead>
+        <tr><th></th><th>SEG</th><th>TER</th><th>QUA</th><th>QUI</th><th>SEX</th><th>SÁB</th><th>DOM</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th class="row-h">MANHÃ<br><small>rua</small></th>
+          <td class="off">—</td>
+          <td class="off">—</td>
+          <td class="off">—</td>
+          <td class="run">
+            <strong>RUA FÁCIL 35'</strong><br>6:50–7:30<br>
+            <label class="check"><input type="checkbox" data-key="qui-am-run"> <span></span> feito</label>
+          </td>
+          <td class="off">OFF</td>
+          <td class="run">
+            <strong>LONGÃO 60'</strong><br>6:30–7:10<br>
+            <label class="check"><input type="checkbox" data-key="sab-am-run"> <span></span> feito</label>
+          </td>
+          <td class="off">OFF</td>
+        </tr>
+        <tr>
+          <th class="row-h">NOITE<br><small>academia 1h</small></th>
+          <td class="gym">
+            <strong>SUP A + ESTEIRA</strong><br>35' força + 25' 8,0–8,8<br>
+            <small>App: Peito+Tríceps+Ombros | 45min | Máq+Cabos | Cardio ON junto</small><br>
+            <label class="check"><input type="checkbox" data-key="seg-pm-gym"> <span></span> musc</label>
+            <label class="check"><input type="checkbox" data-key="seg-pm-run"> <span></span> esteira</label>
+          </td>
+          <td class="hard">
+            <strong>INTERVALADO</strong><br>6x 2' forte / 2'30 leve<br>
+            <small>App: sem ficha — só esteira (outro app)</small><br>
+            <label class="check"><input type="checkbox" data-key="ter-pm-run"> <span></span> feito</label>
+          </td>
+          <td class="gym">
+            <strong>SUP B</strong><br>Costas+Bíceps+Abdômen<br>
+            <small>App: Costas+Bíceps+Abdômen | 45min | Máq+Cabos | Cardio ON junto</small><br>
+            <label class="check"><input type="checkbox" data-key="qua-pm-gym"> <span></span> feito</label>
+          </td>
+          <td class="hard">
+            <strong>INFERIOR</strong><br>perna principal 60'<br>
+            <small>App: Pernas+Glúteos+Panturrilha | 60min | Máq+Cabos | Cardio ON junto</small><br>
+            <label class="check"><input type="checkbox" data-key="qui-pm-gym"> <span></span> feito</label>
+          </td>
+          <td class="off">OFF</td>
+          <td class="gym">
+            <strong>PREVENTIVO 45'</strong><br>na academia, leve<br>
+            <small>App: Glúteos+Panturrilha+Abdômen | 45min | Máq+Cabos | Cardio ON junto</small><br>
+            <label class="check"><input type="checkbox" data-key="sab-pm-gym"> <span></span> feito</label>
+          </td>
+          <td class="off">OFF</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="legend">Ordem das pernas: SEG leve → TER forte → QUA descansa → QUI forte → SEX off → SÁB forte.</p>
+  </section>
+
+  <section id="detalhes">
+    <h2>Detalhe por dia</h2>
+
+    <article class="card day">
+      <h3>SEG noite — Superior A + Esteira fácil <span class="tag">60' total</span></h3>
+      <div class="app-box">
+        <strong>No app, marque para gerar o treino correto:</strong>
+        01 Grupos (até 3): <code>Frente: Peito + Ombros</code> + <code>Costas: Tríceps</code> = 3/3 (Peito+Tríceps+Ombros)<br>
+        02 Tamanho: <code>45 min</code> (≈48 min com 7 exercícios)<br>
+        03 Equipamento: <code>Máquinas ON + Cabos ON</code>, demais OFF (só cabos e máquinas, como no seu print)<br>
+        Cardio: <code>ON junto</code> — você marca junto, mas o controle é no outro app. Depois da ficha, faça 22-25' esteira manual 8,0-8,8 km/h incl. 1% Z2.
+      </div>
+      <p><strong>Ordem:</strong> força primeiro (o que o app gerar para esses grupos), esteira depois, sem pausa longa.</p>
+      <ul>
+        <li>Faça os ~7 exercícios que o app gerar para Peito+Tríceps+Ombros</li>
+        <li>Intensidade: 2-3 reps sobrando, sem falha</li>
+        <li>Esteira 22-25' inclinação 1%, 8,0 a 8,8 km/h, conversando</li>
+      </ul>
+    </article>
+
+    <article class="card day">
+      <h3>TER noite — Intervalado na esteira <span class="tag tag-hard">treino forte</span></h3>
+      <div class="app-box">
+        <strong>No app:</strong> não gerar ficha de musculação. Grupos <code>0/3</code>. Use <code>Dia livre? Registre só a atividade extra</code> ou faça direto na esteira no modo manual. Cardio você controla no outro app, não se preocupe com o registro aqui.
+      </div>
+      <ul>
+        <li>10' aquecimento: 3' caminhada rápida + 7' trote até ~9,5 km/h + 4x20" acelerações</li>
+        <li>Principal: 6x 2' forte a 10,4-11,0 km/h com 2'30 trote a 8,0-8,5</li>
+        <li>10' desaquecimento caminhando/trotando</li>
+      </ul>
+      <p class="tip">Use presilha de segurança, não segure no corrimão, deixe água no suporte. Coma algo leve 45-60' antes, nunca em jejum total.</p>
+    </article>
+
+    <article class="card day">
+      <h3>QUA noite — Superior B <span class="tag">55'</span></h3>
+      <div class="app-box">
+        <strong>No app, marque:</strong>
+        01 Grupos: <code>Costas (Costas) + Bíceps (Frente) + Abdômen (Frente)</code> = 3/3<br>
+        02 Tamanho: <code>45 min</code><br>
+        03 Equipamento: <code>Máquinas ON + Cabos ON</code>, demais OFF<br>
+        Cardio: <code>ON junto</code> (você marca junto; controle no outro app)
+      </div>
+      <ul>
+        <li>Faça o que o app gerar para Costas+Bíceps+Abdômen</li>
+        <li>Intensidade: 2-3 reps sobrando, sem falha</li>
+      </ul>
+      <p class="tip">Dia para a perna respirar depois do intervalado.</p>
+    </article>
+
+    <article class="card day">
+      <h3>QUI duplo — Rua fácil + Inferior principal</h3>
+      <div class="app-box">
+        <strong>No app (noite), marque:</strong>
+        01 Grupos: <code>Pernas (Frente) + Glúteos (Costas) + Panturrilha (Costas)</code> = 3/3<br>
+        02 Tamanho: <code>60 min</code> (único dia de 60 min)<br>
+        03 Equipamento: <code>Máquinas ON + Cabos ON</code>, demais OFF<br>
+        Cardio: <code>ON junto</code> (marca junto; corrida da manhã já foi registrada no outro app). Carga com 2-3 reps sobrando, sem falha.
+      </div>
+      <p><strong>Manhã rua 35':</strong> pace 6:50 a 7:30, bem leve de propósito. Lanche pequeno 30' antes.</p>
+      <p><strong>Noite inferior 60':</strong> faça o que o app gerar para Pernas+Glúteos+Panturrilha.</p>
+      <ul>
+        <li>Intensidade: 2-3 reps sobrando, sem falha (treino concorrente: perna forte + 4 corridas)</li>
+        <li>Priorize execução controlada 2" descida, sem dor que mude a pisada</li>
+      </ul>
+      <p class="tip">Pare com 2-3 reps sobrando. Sem falha. De terça para cá foram 48h, pode pôr carga com segurança.</p>
+    </article>
+
+    <article class="card day">
+      <h3>SEX — OFF total</h3>
+      <p>Sem treino. Caminhada leve, mobilidade e sono. Esse descanso protege o longão de sábado.</p>
+    </article>
+
+    <article class="card day">
+      <h3>SÁB duplo — Longão + Preventivo na academia <span class="tag">45' leve à noite</span></h3>
+      <div class="app-box">
+        <strong>O que é o Preventivo (ciência do esporte):</strong> sessão regenerativa 8h+ depois do longão. Objetivo: fluxo sanguíneo, técnica e prevenção (glúteo médio, panturrilha/tibial, core), sem gerar dano muscular para segunda. Intensidade <code>RPE 4-5/10, RIR 4-5, ~50-60% da carga</code>, reps 12-15 controladas, sem falha, sem agachamento pesado/leg até a falha. Se a forma quebrar, pare a série. Duração <code>40-45 min</code> na academia.<br>
+        <strong>No app, marque:</strong>
+        01 Grupos: <code>Glúteos + Panturrilha + Abdômen</code> = 3/3 (evite marcar <code>Pernas</code> aqui para o app não gerar agachamento/leg pesado)<br>
+        02 Tamanho: <code>45 min</code><br>
+        03 Equipamento: <code>Máquinas ON + Cabos ON</code>, demais OFF<br>
+        Cardio: <code>ON junto</code> (marca junto; controle no outro app). Se o app sugerir carga alta, reduza 20-30%.
+      </div>
+      <p><strong>Manhã rua 60':</strong> pace 6:30 a 7:10. Saia lento, aperte só 10' no final se sobrar. Comece com ~9km, +1km/semana até 11-12km.</p>
+      <p><strong>Noite academia 45' leve:</strong> faça o que o app gerar para Glúteos+Panturrilha+Abdômen, leve, sem falha.</p>
+    </article>
+
+    <article class="card day">
+      <h3>DOM — OFF total</h3>
+      <p>Família, mobilidade leve, preparar a semana.</p>
+    </article>
+  </section>
+
+  <section id="ritmos" class="card">
+    <h2>Ritmos guia (base 5km ~6:00)</h2>
+    <table class="simple">
+      <tr><th>Tipo</th><th>Pace rua</th><th>Esteira</th><th>Como saber</th></tr>
+      <tr><td>Fácil / rodagem</td><td>6:50–7:30</td><td>8,0–8,8 km/h, incl. 1%</td><td>fala frase completa</td></tr>
+      <tr><td>Longão</td><td>6:30–7:10</td><td>8,5–9,2 km/h</td><td>confortável, progressivo</td></tr>
+      <tr><td>Intervalado</td><td>5:25–5:50</td><td>10,4–11,0 km/h, incl. 1%</td><td>forte, mas controlado</td></tr>
+      <tr><td>Aquecimento</td><td>caminhada + trote</td><td>8,0–9,0 km/h</td><td>solto</td></tr>
+    </table>
+    <h3>Aquecimento padrão 5-8'</h3>
+    <p>Rua: 5' caminhada + trote + 4x20" progressivos + mobilidade de tornozelo/quadril. Musculação: 5' bike/esteira + 1 série leve + mobilidade.</p>
+  </section>
+
+  <section id="regras" class="card">
+    <h2>Regras, progressão e sinais</h2>
+    <h3>Progressão 4 semanas</h3>
+    <ul>
+      <li>Semana 1-2: como está aqui, QUI manhã 30', SÁB 55-60'</li>
+      <li>Semana 3: TER 7x2', SÁB 65-70', QUI manhã 40'</li>
+      <li>Semana 4 deload: TER vira fácil 30' sem tiro, SÁB 45', musculação -20% carga</li>
+    </ul>
+    <p><strong>Ouro:</strong> não subir mais que 10% do volume de corrida por semana.</p>
+    <h3>Frear na hora se</h3>
+    <ul>
+      <li>Dor que muda sua pisada</li>
+      <li>Dor no joelho/canela que piora durante o treino em vez de melhorar aquecendo</li>
+      <li>Cansaço que não passa em 48h</li>
+      <li>Força caindo por 2 semanas seguidas</li>
+    </ul>
+    <h3>Checklist pré-treino</h3>
+    <ul>
+      <li>Água sempre, tênis amortecido, trajeto conhecido de manhã</li>
+      <li>Noite: janta leve 1h30 antes ou lanche 45' antes</li>
+      <li>Sono 7-8h, principalmente QUI e SEX</li>
+      <li>Proteína constante para segurar músculo</li>
+    </ul>
+  </section>
+
+  <section id="revisao" class="card">
+    <h2>Revisão em 8 semanas — manter ou mudar?</h2>
+    <p>Mantenha este esqueleto por <strong>6 a 8 semanas</strong> (2 blocos de 3+1 com deload na 4ª e 8ª). Só progrida dentro dele. Na semana 9, reavalie:</p>
+    <ul>
+      <li>Peso e cintura: perdeu 3-5kg ou travou 3 semanas?</li>
+      <li>5km fácil: mesmo esforço com pace menor? Força no app subiu?</li>
+      <li>Recuperação: cansaço passa em 48h? Dor muda a pisada?</li>
+      <li>Longão chegou a 11-12km confortável? Intervalado fez 7x2'?</li>
+    </ul>
+    <p><strong>Se evoluiu e recupera bem:</strong> mantém 4+4, OFF sex/dom, e só aumenta 1 repetição no intervalado, +1km no longão ou +2,5-5% nas cargas.</p>
+    <p><strong>Se travou, dói ou cai força 2 semanas:</strong> repete 1 semana deload e fala com professor/médico antes de intensificar.</p>
+    <p class="hint">Anote aqui: peso inicial ___kg → 8 sem ___kg | 5km ___ → ___ | cargas app ___ → ___</p>
+  </section>
+
+  <footer class="footer">
+    <p>Conteúdo educacional para consulta diária. Ajuste cargas e execução com seu professor da academia e liberação médica.</p>
+    <p><a href="#quadro">Voltar ao quadro</a></p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

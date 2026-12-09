@@ -1,0 +1,104 @@
+:root {
+  --bg: #f7f7f5;
+  --card: #fff;
+  --ink: #141414;
+  --muted: #5b5b5b;
+  --line: #e5e2da;
+  --run: #e6f4ff;
+  --gym: #fff7e0;
+  --hard: #ffe9e9;
+  --off: #ececec;
+  --accent: #111;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+}
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+.site-header {
+  background: #111;
+  color: #fff;
+  padding: 28px 0 20px;
+  margin-bottom: 16px;
+}
+.kicker { margin: 0; opacity: .7; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
+.site-header h1 { margin: 6px 0; font-size: clamp(28px, 5vw, 44px); }
+.subtitle { margin: 0 0 12px; opacity: .9; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.chip {
+  background: #222; border: 1px solid #444;
+  padding: 6px 12px; border-radius: 999px; font-size: 13px;
+}
+.progress-row {
+  background: #1c1c1c; border: 1px solid #333;
+  border-radius: 12px; padding: 12px;
+}
+.progress-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+.progress-bar { background: #333; border-radius: 999px; height: 12px; margin: 10px 0; overflow: hidden; }
+.progress-bar div { height: 100%; width: 0%; background: #4caf50; transition: width .3s; }
+.header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.week-label { font-size: 14px; }
+.week-label input {
+  padding: 6px 8px; border-radius: 6px; border: 1px solid #555;
+  background: #111; color: #fff; width: 160px;
+}
+button {
+  padding: 8px 14px; border-radius: 8px; border: 1px solid #111;
+  background: #fff; cursor: pointer; font-size: 14px;
+}
+button.ghost { background: transparent; color: #fff; border-color: #666; }
+.toc { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0; }
+.toc a { color: var(--ink); font-size: 14px; }
+.card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 12px; padding: 16px; margin: 16px 0;
+}
+.hint, .legend, .tip { color: var(--muted); font-size: 14px; }
+.app-box {
+  background: #f0fff4; border: 2px solid #2e7d32;
+  border-radius: 10px; padding: 10px 12px; margin: 10px 0; font-size: 14px;
+}
+.app-box strong { display: block; margin-bottom: 4px; }
+.app-box code { background: #e0f0e0; padding: 1px 6px; border-radius: 6px; font-size: 13px; }
+.table-scroll { overflow-x: auto; }
+table.board { width: 100%; border-collapse: collapse; min-width: 760px; }
+table.board th, table.board td {
+  border: 2px solid #111; padding: 10px; text-align: center; vertical-align: top; font-size: 14px;
+}
+table.board thead th { background: #111; color: #fff; }
+.row-h { background: #f0f0f0; }
+.run { background: var(--run); }
+.gym { background: var(--gym); }
+.hard { background: var(--hard); }
+.off { background: var(--off); color: #555; }
+.check { display: block; margin-top: 8px; font-size: 13px; cursor: pointer; }
+.check input { width: 20px; height: 20px; accent-color: #2e7d32; vertical-align: middle; }
+.check.done { text-decoration: line-through; color: #2e7d32; font-weight: bold; }
+.day h3 { margin-top: 0; }
+.tag {
+  display: inline-block; font-size: 12px; background: #eee;
+  border-radius: 999px; padding: 2px 10px; vertical-align: middle;
+}
+.tag-hard { background: #ffd9d9; }
+table.simple { width: 100%; border-collapse: collapse; }
+table.simple th, table.simple td { border: 1px solid var(--line); padding: 8px; font-size: 14px; text-align: left; }
+table.simple th { background: #f0f0f0; }
+.footer { color: var(--muted); font-size: 13px; padding-bottom: 32px; }
+
+@media (max-width: 640px) {
+  .progress-meta { flex-direction: column; }
+}
+
+/* Impressão: só o quadro, estilo quadro branco */
+@media print {
+  @page { size: A4 landscape; margin: 10mm; }
+  body { background: #fff; }
+  .site-header, .toc, #detalhes, #ritmos, #regras, .footer, .header-actions { display: none !important; }
+  #quadro { border: 2px solid #000; margin: 0; }
+  table.board { min-width: 0; }
+  .check input { border: 2px solid #000; }
+}
