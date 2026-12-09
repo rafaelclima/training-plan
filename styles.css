@@ -97,7 +97,7 @@ table.simple th { background: #f0f0f0; }
 @media print {
   @page { size: A4 landscape; margin: 10mm; }
   body { background: #fff; }
-  .site-header, .toc, #detalhes, #ritmos, #regras, .footer, .header-actions { display: none !important; }
+  .site-header, .toc, #detalhes, #ritmos, #regras, #revisao, .footer, .header-actions { display: none !important; }
   #quadro { border: 2px solid #000; margin: 0; }
   table.board { min-width: 0; }
   .check input { border: 2px solid #000; }
